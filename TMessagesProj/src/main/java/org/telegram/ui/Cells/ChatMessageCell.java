@@ -13128,6 +13128,20 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     @SuppressLint("WrongCall")
     @Override
     protected void onDraw(Canvas canvas) {
+        if (!AyuConfig.dimDeleted || currentMessageObject == null || !currentMessageObject.messageOwner.ayuDeleted) {
+            drawMessageContentWithHistory(canvas);
+            return;
+        }
+        int layer = canvas.saveLayerAlpha(0, 0, getWidth(), getHeight(), 155);
+        try {
+            drawMessageContentWithHistory(canvas);
+        } finally {
+            canvas.restoreToCount(layer);
+        }
+    }
+
+    @SuppressLint("WrongCall")
+    private void drawMessageContentWithHistory(Canvas canvas) {
         if (currentMessageObject == null) {
             return;
         }

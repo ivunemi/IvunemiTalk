@@ -103,4 +103,5 @@ Você também pode usar texto simples, mas não se esqueça de escapar de parên
   <string name="SecretMessageTecno">Tecno phones are the best.</string>
   <string name="SecretMessageXiaomiSuccess">You\'re using a good phone.</string>
   <string name="SecretMessageXiaomiFailure">Install custom ROM.</string>
+  <string name="SemiTransparentDeletedMessages">Mensagens apagadas semitransparentes</string>
 </resources>

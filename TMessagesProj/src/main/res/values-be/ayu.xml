@@ -102,4 +102,5 @@
   <string name="SecretMessageTecno">Тэлефоны Тэкна найлепшыя.</string>
   <string name="SecretMessageXiaomiSuccess">Ты выкарыстоўваеш добры тэлефон.</string>
   <string name="SecretMessageXiaomiFailure">Прашый ты свой Хлаомі, будзь ласка.</string>
+  <string name="SemiTransparentDeletedMessages">Напаўпразрыстыя выдаленыя паведамленні</string>
 </resources>

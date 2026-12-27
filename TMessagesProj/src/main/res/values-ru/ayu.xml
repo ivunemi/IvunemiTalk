@@ -103,4 +103,5 @@
   <string name="SecretMessageTecno">Телефоны от Tecno - лучшие.</string>
   <string name="SecretMessageXiaomiSuccess">У тебя хороший телефон.</string>
   <string name="SecretMessageXiaomiFailure">Установи кастомную прошивку.</string>
+  <string name="SemiTransparentDeletedMessages">Полупрозрачные удалённые сообщения</string>
 </resources>

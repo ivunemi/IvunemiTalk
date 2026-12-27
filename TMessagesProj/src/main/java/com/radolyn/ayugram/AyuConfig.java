@@ -29,6 +29,7 @@ public class AyuConfig {
     public static boolean sendUploadProgress;
     public static boolean useScheduledMessages;
     public static boolean saveDeletedMessages;
+    public static boolean dimDeleted;
     public static boolean saveMessagesHistory;
 
     public static boolean saveMedia;
@@ -79,6 +80,7 @@ public class AyuConfig {
             useScheduledMessages = preferences.getBoolean("useScheduledMessages", false);
 
             // ~ Message edits & deletion history
+            dimDeleted = preferences.getBoolean("dimDeleted", false);
             saveDeletedMessages = preferences.getBoolean("saveDeletedMessages", true);
             saveMessagesHistory = preferences.getBoolean("saveMessagesHistory", true);
 

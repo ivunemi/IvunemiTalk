@@ -46,6 +46,7 @@ public class AyuGramPreferencesActivity extends BasePreferencesActivity implemen
 
     private int spyHeaderRow;
     private int saveDeletedMessagesRow;
+    private int dimDeletedRow;
     private int saveMessagesHistoryRow;
     private int spyDivider1Row;
     private int messageSavingBtnRow;
@@ -100,6 +101,7 @@ public class AyuGramPreferencesActivity extends BasePreferencesActivity implemen
 
         spyHeaderRow = newRow();
         saveDeletedMessagesRow = newRow();
+        dimDeletedRow = newRow();
         saveMessagesHistoryRow = newRow();
         spyDivider1Row = newRow();
         messageSavingBtnRow = newRow();
@@ -246,6 +248,10 @@ public class AyuGramPreferencesActivity extends BasePreferencesActivity implemen
         } else if (position == saveDeletedMessagesRow) {
             AyuConfig.editor.putBoolean("saveDeletedMessages", AyuConfig.saveDeletedMessages ^= true).apply();
             ((TextCheckCell) view).setChecked(AyuConfig.saveDeletedMessages);
+        } else if (position == dimDeletedRow) {
+            AyuConfig.dimDeleted = !AyuConfig.dimDeleted;
+            AyuConfig.editor.putBoolean("dimDeleted", AyuConfig.dimDeleted).apply();
+            ((TextCheckCell) view).setChecked(AyuConfig.dimDeleted);
         } else if (position == saveMessagesHistoryRow) {
             AyuConfig.editor.putBoolean("saveMessagesHistory", AyuConfig.saveMessagesHistory ^= true).apply();
             ((TextCheckCell) view).setChecked(AyuConfig.saveMessagesHistory);
@@ -409,6 +415,8 @@ public class AyuGramPreferencesActivity extends BasePreferencesActivity implemen
                         textCheckCell.setTextAndCheck(LocaleController.getString(R.string.UseScheduledMessages), AyuConfig.useScheduledMessages, false);
                     } else if (position == saveDeletedMessagesRow) {
                         textCheckCell.setTextAndCheck(LocaleController.getString(R.string.SaveDeletedMessages), AyuConfig.saveDeletedMessages, true);
+                    } else if (position == dimDeletedRow) {
+                        textCheckCell.setTextAndCheck(LocaleController.getString(R.string.SemiTransparentDeletedMessages), AyuConfig.dimDeleted, true);
                     } else if (position == saveMessagesHistoryRow) {
                         textCheckCell.setTextAndCheck(LocaleController.getString(R.string.SaveMessagesHistory), AyuConfig.saveMessagesHistory, false);
                     } else if (position == keepAliveServiceRow) {
