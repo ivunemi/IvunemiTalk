@@ -59,9 +59,9 @@ public class NotificationsService extends Service {
         ApplicationLoader.postInitApplication();
 
         if (AyuConfig.keepAliveService && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            String CHANNEL_ID = "ayugram_push";
+            String CHANNEL_ID = "ivunemitalk_push";
             NotificationChannelCompat channel = new NotificationChannelCompat.Builder(CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_DEFAULT)
-                    .setName("AyuGram Push Service")
+                    .setName("IvunemiTalk Push Service")
                     .setLightsEnabled(false)
                     .setVibrationEnabled(false)
                     .setSound(null, null)
@@ -88,7 +88,7 @@ public class NotificationsService extends Service {
                         .setCategory(NotificationCompat.CATEGORY_STATUS)
                         .build();
             } catch (Exception e) {
-                Log.e("AyuGram", "Xiaomi moment", e);
+                Log.e("IvunemiTalk", "Xiaomi moment", e);
 
                 notification = new NotificationCompat.Builder(this, CHANNEL_ID)
                         .setSmallIcon(R.drawable.msg_premium_badge)

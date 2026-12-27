@@ -99,7 +99,7 @@ android {
         buildConfigField 'String', 'AYU_VERSION', '"' + new Date().format("yyyyMMdd") + '"'
 
         // Google Console: https://console.cloud.google.com/google/maps-apis/credentials
-        resValue 'string', 'MAPS_V2_API', localProperties.getProperty("MAPS_V2_API")
+        resValue 'string', 'MAPS_V2_API', localProperties.getProperty("MAPS_V2_API", "")
 
         externalNativeBuild {
             cmake {
@@ -138,7 +138,7 @@ android {
 
     signingConfigs {
         release {
-            storeFile file("config/extera.jks")
+            storeFile file("config/ivunemitalk.jks")
             storePassword localProperties.getProperty("SIGNING_KEY_STORE_PASSWORD")
             keyAlias localProperties.getProperty("SIGNING_KEY_ALIAS")
             keyPassword localProperties.getProperty("SIGNING_KEY_PASSWORD")
@@ -151,7 +151,7 @@ android {
         debug {
             debuggable true
             jniDebuggable false
-            signingConfig signingConfigs.release
+            signingConfig signingConfigs.debug
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true

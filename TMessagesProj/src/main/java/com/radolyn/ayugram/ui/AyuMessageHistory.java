@@ -194,7 +194,7 @@ public class AyuMessageHistory extends BaseFragment implements NotificationCente
             msg.edit_hide = true;
 
             // let file be downloaded
-            if (editedMessage.documentType == AyuConstants.DOCUMENT_TYPE_FILE && Objects.equals(editedMessage.mediaPath, FileLoader.getInstance(currentAccount).getPathToMessage(messageObject.messageOwner).getAbsolutePath())) {
+            if (msg.media != null && messageObject.messageOwner.media != null && editedMessage.documentType == AyuConstants.DOCUMENT_TYPE_FILE && Objects.equals(editedMessage.mediaPath, FileLoader.getInstance(currentAccount).getPathToMessage(messageObject.messageOwner).getAbsolutePath())) {
                 msg.media.document = messageObject.messageOwner.media.document;
             }
 

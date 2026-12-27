@@ -9,7 +9,8 @@
 
 package com.radolyn.ayugram.messages;
 
-import android.os.Environment;
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.DialogObject;
 import android.text.TextUtils;
 import com.google.android.exoplayer2.util.Log;
 import com.radolyn.ayugram.AyuConfig;
@@ -33,11 +34,7 @@ import java.util.List;
 
 public class AyuMessagesController {
     public static final String attachmentsSubfolder = "Saved Attachments";
-    public static final File attachmentsPath = new File(
-            new File(
-                    Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), AyuConstants.APP_NAME),
-            attachmentsSubfolder
-    );
+    public static final File attachmentsPath = new File(ApplicationLoader.applicationContext.getFilesDir(), attachmentsSubfolder);
     private static AyuMessagesController instance;
     private final EditedMessageDao editedMessageDao;
     private final DeletedMessageDao deletedMessageDao;
@@ -71,7 +68,7 @@ public class AyuMessagesController {
         try {
             onMessageEditedInner(prefs, newMessage, false);
         } catch (Exception e) {
-            Log.e("AyuGram", "error onMessageEdited", e);
+            Log.e("IvunemiTalk", "error onMessageEdited", e);
             FileLog.e("onMessageEdited", e);
         }
     }
@@ -80,13 +77,13 @@ public class AyuMessagesController {
         try {
             onMessageEditedInner(prefs, prefs.getMessage(), true);
         } catch (Exception e) {
-            Log.e("AyuGram", "error onMessageEditedForce", e);
+            Log.e("IvunemiTalk", "error onMessageEditedForce", e);
             FileLog.e("onMessageEditedForce", e);
         }
     }
 
     private void onMessageEditedInner(AyuSavePreferences prefs, TLRPC.Message newMessage, boolean force) {
-        if (!AyuConfig.saveEditedMessageFor(prefs.getAccountId(), prefs.getDialogId())) {
+        if (DialogObject.isEncryptedDialog(prefs.getDialogId()) || prefs.getMessage().ttl_period != 0 || (prefs.getMessage().media != null && prefs.getMessage().media.ttl_seconds != 0) || !AyuConfig.saveEditedMessageFor(prefs.getAccountId(), prefs.getDialogId())) {
             return;
         }
 
@@ -131,20 +128,20 @@ public class AyuMessagesController {
 
     public void onMessageDeleted(AyuSavePreferences prefs) {
         if (prefs.getMessage() == null) {
-            Log.w("AyuGram", "null msg ?");
+            Log.w("IvunemiTalk", "null msg ?");
             return;
         }
 
         try {
             onMessageDeletedInner(prefs);
         } catch (Exception e) {
-            Log.e("AyuGram", "error onMessageDeleted", e);
+            Log.e("IvunemiTalk", "error onMessageDeleted", e);
             FileLog.e("onMessageDeleted", e);
         }
     }
 
     private void onMessageDeletedInner(AyuSavePreferences prefs) {
-        if (!AyuConfig.saveDeletedMessageFor(prefs.getAccountId(), prefs.getDialogId())) {
+        if (DialogObject.isEncryptedDialog(prefs.getDialogId()) || prefs.getMessage().ttl_period != 0 || (prefs.getMessage().media != null && prefs.getMessage().media.ttl_seconds != 0) || !AyuConfig.saveDeletedMessageFor(prefs.getAccountId(), prefs.getDialogId())) {
             return;
         }
 
@@ -160,7 +157,7 @@ public class AyuMessagesController {
 
         var msg = prefs.getMessage();
 
-        Log.d("AyuGram", "saving message " + prefs.getMessageId() + " for " + prefs.getDialogId() + " with topic " + prefs.getTopicId());
+        Log.d("IvunemiTalk", "saving message " + prefs.getMessageId() + " for " + prefs.getDialogId() + " with topic " + prefs.getTopicId());
 
         AyuMessageUtils.map(prefs, deletedMessage);
         AyuMessageUtils.mapMedia(prefs, deletedMessage, true);
@@ -189,7 +186,7 @@ public class AyuMessagesController {
                 deletedReaction.documentId = ((TLRPC.TL_reactionCustomEmoji) reaction.reaction).document_id;
                 deletedReaction.isCustom = true;
             } else {
-                Log.e("AyuGram", "fake news emoji");
+                Log.e("IvunemiTalk", "fake news emoji");
                 continue;
             }
 
@@ -231,7 +228,7 @@ public class AyuMessagesController {
                 try {
                     p.delete();
                 } catch (Exception e) {
-                    Log.e("AyuGram", "failed to delete file " + msg.message.mediaPath, e);
+                    Log.e("IvunemiTalk", "failed to delete file " + msg.message.mediaPath, e);
                 }
             }
         }
@@ -239,6 +236,13 @@ public class AyuMessagesController {
 
     public void clean() {
         AyuData.clean();
+        File[] dirs = attachmentsPath.listFiles(File::isDirectory);
+        if (dirs != null) for (File dir : dirs) {
+            if (!dir.getName().matches("[0-9]+")) continue;
+            File[] files = dir.listFiles(File::isFile);
+            if (files != null) for (File file : files) file.delete();
+            dir.delete();
+        }
         AyuData.create();
 
         // force to recreate a database to avoid crash
